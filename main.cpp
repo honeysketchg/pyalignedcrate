@@ -11,6 +11,8 @@ static void run_ops() {
     compute_hofstadter_q_sequence();
     advance_life_game_step();
     measure_prime_gap();
+    standardize_zscores();
+    find_longest_valid_parentheses();
 }
 
 int main() {

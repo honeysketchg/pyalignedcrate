@@ -65,3 +65,37 @@ void measure_prime_gap() {
     int gap = second - first;
     (void)gap;
 }
+
+void standardize_zscores() {
+    std::vector<double> data = {4.0, 8.0, 6.0, 5.0, 3.0, 9.0};
+    double mean = 0.0;
+    for (double d : data) mean += d;
+    mean /= static_cast<double>(data.size());
+    double var = 0.0;
+    for (double d : data) var += (d - mean) * (d - mean);
+    var /= static_cast<double>(data.size());
+    double sd = var;
+    for (int i = 0; i < 30; ++i) sd = 0.5 * (sd + var / sd);
+    double max_abs_z = 0.0;
+    for (double d : data) {
+        double z = (d - mean) / sd;
+        double az = z < 0 ? -z : z;
+        if (az > max_abs_z) max_abs_z = az;
+    }
+    (void)max_abs_z;
+}
+
+void find_longest_valid_parentheses() {
+    std::string s = ")()())()()(";
+    std::vector<int> index_stack;
+    index_stack.push_back(-1);
+    int longest = 0;
+    for (int i = 0; i < static_cast<int>(s.size()); ++i) {
+        if (s[i] == '(') { index_stack.push_back(i); continue; }
+        index_stack.pop_back();
+        if (index_stack.empty()) index_stack.push_back(i);
+        else if (i - index_stack.back() > longest) longest = i - index_stack.back();
+    }
+    int result = longest;
+    (void)result;
+}
