@@ -1,0 +1,23 @@
+#include "prime_ripple.hh"
+
+extern "C" int lunar_compass();
+extern "C" void serene_boulder();
+extern "C" void mellow_cove();
+extern "C" void cobalt_ember();
+extern "C" void calm_vale();
+
+static void run_ops() {
+    pancake_sort_flips();
+    compute_hofstadter_q_sequence();
+    advance_life_game_step();
+    measure_prime_gap();
+}
+
+int main() {
+    run_ops();
+    serene_boulder();
+    mellow_cove();
+    cobalt_ember();
+    calm_vale();
+    return lunar_compass();
+}
