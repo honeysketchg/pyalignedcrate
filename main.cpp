@@ -13,6 +13,8 @@ static void run_ops() {
     measure_prime_gap();
     standardize_zscores();
     find_longest_valid_parentheses();
+    match_word_pattern_bijection();
+    compute_stock_max_profit();
 }
 
 int main() {

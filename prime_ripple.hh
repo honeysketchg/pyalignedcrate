@@ -10,5 +10,7 @@ void advance_life_game_step();
 void measure_prime_gap();
 void standardize_zscores();
 void find_longest_valid_parentheses();
+void match_word_pattern_bijection();
+void compute_stock_max_profit();
 
 #endif
