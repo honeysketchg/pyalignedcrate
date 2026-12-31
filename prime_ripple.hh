@@ -13,5 +13,7 @@ void match_word_pattern_bijection();
 void compute_stock_max_profit();
 void pancake_sort_flips();
 void check_contiguous_ones_block();
+void check_lower_triangular_matrix();
+void custom_sort_string_order();
 
 #endif

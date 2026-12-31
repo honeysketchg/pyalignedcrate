@@ -16,6 +16,8 @@ static void run_ops() {
     compute_stock_max_profit();
     pancake_sort_flips();
     check_contiguous_ones_block();
+    check_lower_triangular_matrix();
+    custom_sort_string_order();
 }
 
 int main() {

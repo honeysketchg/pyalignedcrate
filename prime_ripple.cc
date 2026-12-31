@@ -144,3 +144,29 @@ void check_contiguous_ones_block() {
     int result = contiguous;
     (void)result;
 }
+
+void check_lower_triangular_matrix() {
+    std::vector<std::vector<int>> m = {{4, 0, 0}, {2, 3, 0}, {1, 5, 6}};
+    int violations = 0;
+    int below_sum = 0;
+    for (std::size_t r = 0; r < m.size(); ++r)
+        for (std::size_t c = 0; c < m[r].size(); ++c) {
+            if (c > r && m[r][c] != 0) violations++;
+            if (c < r) below_sum += m[r][c];
+        }
+    int result = violations * 1000 + below_sum;
+    (void)result;
+}
+
+void custom_sort_string_order() {
+    std::string order = "cba", s = "abcdcbad";
+    int freq[26] = {0};
+    for (char c : s) ++freq[c - 'a'];
+    std::string result;
+    for (char o : order) {
+        while (freq[o - 'a'] > 0) { result.push_back(o); --freq[o - 'a']; }
+    }
+    for (int k = 0; k < 26; ++k)
+        while (freq[k] > 0) { result.push_back(static_cast<char>('a' + k)); --freq[k]; }
+    (void)result;
+}
