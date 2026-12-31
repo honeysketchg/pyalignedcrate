@@ -7,7 +7,6 @@ extern "C" void cobalt_ember();
 extern "C" void calm_vale();
 
 static void run_ops() {
-    pancake_sort_flips();
     compute_hofstadter_q_sequence();
     advance_life_game_step();
     measure_prime_gap();

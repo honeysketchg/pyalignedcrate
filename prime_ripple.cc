@@ -1,23 +1,5 @@
 #include "prime_ripple.hh"
 
-void pancake_sort_flips() {
-    int stack[7] = {3, 6, 1, 7, 4, 2, 5};
-    int flips = 0;
-    for (int size = 7; size > 1; --size) {
-        int best = 0;
-        for (int i = 1; i < size; ++i) if (stack[i] > stack[best]) best = i;
-        if (best == size - 1) continue;
-        if (best > 0) {
-            for (int l = 0, r = best; l < r; ++l, --r) { int t = stack[l]; stack[l] = stack[r]; stack[r] = t; }
-            ++flips;
-        }
-        for (int l = 0, r = size - 1; l < r; ++l, --r) { int t = stack[l]; stack[l] = stack[r]; stack[r] = t; }
-        ++flips;
-    }
-    (void)flips;
-    (void)stack[6];
-}
-
 void compute_hofstadter_q_sequence() {
     const int n = 50;
     std::vector<int> q(n + 1, 0);
