@@ -11,5 +11,7 @@ void standardize_zscores();
 void find_longest_valid_parentheses();
 void match_word_pattern_bijection();
 void compute_stock_max_profit();
+void pancake_sort_flips();
+void check_contiguous_ones_block();
 
 #endif

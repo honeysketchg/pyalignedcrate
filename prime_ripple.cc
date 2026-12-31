@@ -109,3 +109,38 @@ void compute_stock_max_profit() {
     }
     (void)profit;
 }
+
+void pancake_sort_flips() {
+    int stack[7] = {3, 6, 1, 7, 4, 2, 5};
+    int flips = 0;
+    for (int size = 7; size > 1; --size) {
+        int best = 0;
+        for (int i = 1; i < size; ++i) if (stack[i] > stack[best]) best = i;
+        if (best == size - 1) continue;
+        if (best > 0) {
+            for (int l = 0, r = best; l < r; ++l, --r) { int t = stack[l]; stack[l] = stack[r]; stack[r] = t; }
+            ++flips;
+        }
+        for (int l = 0, r = size - 1; l < r; ++l, --r) { int t = stack[l]; stack[l] = stack[r]; stack[r] = t; }
+        ++flips;
+    }
+    (void)flips;
+    (void)stack[6];
+}
+
+void check_contiguous_ones_block() {
+    unsigned int candidates[4] = {0b00111100u, 0b00110100u, 0u, 0b11110000u};
+    int contiguous = 0;
+    for (int i = 0; i < 4; ++i) {
+        unsigned int v = candidates[i];
+        if (v == 0u) {
+            continue;
+        }
+        unsigned int shifted = v; while ((shifted & 1u) == 0u) { shifted >>= 1; }
+        if ((shifted & (shifted + 1u)) == 0u) {
+            ++contiguous;
+        }
+    }
+    int result = contiguous;
+    (void)result;
+}

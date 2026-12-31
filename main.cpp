@@ -14,6 +14,8 @@ static void run_ops() {
     find_longest_valid_parentheses();
     match_word_pattern_bijection();
     compute_stock_max_profit();
+    pancake_sort_flips();
+    check_contiguous_ones_block();
 }
 
 int main() {
