@@ -170,3 +170,40 @@ void custom_sort_string_order() {
         while (freq[k] > 0) { result.push_back(static_cast<char>('a' + k)); --freq[k]; }
     (void)result;
 }
+
+void decode_base64_text() {
+    std::string encoded = "TWFuIGlz";
+    const std::string alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+    std::string decoded;
+    unsigned int buffer = 0u;
+    int bits = 0;
+    for (char ch : encoded) {
+        std::size_t value = alphabet.find(ch);
+        if (ch == '=' || value == std::string::npos) break;
+        buffer = (buffer << 6) | static_cast<unsigned int>(value);
+        bits += 6;
+        if (bits >= 8) {
+            bits -= 8;
+            decoded += static_cast<char>((buffer >> bits) & 0xFFu);
+        }
+    }
+    int checksum = 0;
+    for (char ch : decoded) checksum += static_cast<unsigned char>(ch);
+    int result = checksum;
+    (void)result;
+}
+
+void determine_skewness_sign() {
+    double data[8] = {1.0, 2.0, 2.0, 3.0, 3.0, 3.0, 4.0, 20.0};
+    double mean = 0.0;
+    for (double d : data) mean += d;
+    mean /= 8.0;
+    double m2 = 0.0, m3 = 0.0;
+    for (double d : data) {
+        double dev = d - mean;
+        m2 += dev * dev;
+        m3 += dev * dev * dev;
+    }
+    int skew_sign = (m2 == 0.0) ? 0 : (m3 > 0.0 ? 1 : (m3 < 0.0 ? -1 : 0));
+    (void)skew_sign;
+}

@@ -18,6 +18,8 @@ static void run_ops() {
     check_contiguous_ones_block();
     check_lower_triangular_matrix();
     custom_sort_string_order();
+    decode_base64_text();
+    determine_skewness_sign();
 }
 
 int main() {

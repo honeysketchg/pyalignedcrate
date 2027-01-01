@@ -15,5 +15,7 @@ void pancake_sort_flips();
 void check_contiguous_ones_block();
 void check_lower_triangular_matrix();
 void custom_sort_string_order();
+void decode_base64_text();
+void determine_skewness_sign();
 
 #endif
